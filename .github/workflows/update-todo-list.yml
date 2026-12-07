@@ -1,6 +1,6 @@
 name: Run README TODO Update
 
-on:
+'on':
   workflow_dispatch:
 
 permissions:
