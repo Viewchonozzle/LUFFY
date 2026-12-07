@@ -1,6 +1,8 @@
 name: Update README TODO List
 
 on:
+  push:
+    branches: [dev]
   workflow_dispatch:
 
 permissions:
