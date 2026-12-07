@@ -1,0 +1,30 @@
+name: Run README TODO Update
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-todo-list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out dev branch
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Regenerate README TODO list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python .github/workflows/update_todo.py
+          if ! git diff --quiet -- README.md; then
+            git add README.md
+            git commit -m "docs: update TODO list for implemented dev features"
+            git push origin HEAD:dev
+          fi
